@@ -10,7 +10,7 @@ The number in the menu bar shows bow many tasks you have left.
 
 That's All.
 
-![Sample shot](Source/sample shot.png)
+![Sample shot](sample%20shot.png)
 
 ## Future work
 

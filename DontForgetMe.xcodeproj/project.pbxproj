@@ -1,0 +1,168 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DF0000000000000000000001 /* DontForgetMe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0000000000000000000011 /* DontForgetMe.swift */; };
+		DF0000000000000000000002 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0000000000000000000012 /* PopoverView.swift */; };
+		DF0000000000000000000003 /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0000000000000000000013 /* TaskStore.swift */; };
+		DF0000000000000000000004 /* CounterArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0000000000000000000014 /* CounterArtwork.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		DF0000000000000000000011 /* DontForgetMe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DontForgetMe.swift; sourceTree = "<group>"; };
+		DF0000000000000000000012 /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
+		DF0000000000000000000013 /* TaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStore.swift; sourceTree = "<group>"; };
+		DF0000000000000000000014 /* CounterArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CounterArtwork.swift; sourceTree = "<group>"; };
+		DF0000000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DF0000000000000000000016 /* Don't Forget Me.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Don't Forget Me.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		DF0000000000000000000020 = {
+			isa = PBXGroup;
+			children = (DF0000000000000000000021 /* Source */, DF0000000000000000000022 /* Products */);
+			sourceTree = "<group>";
+		};
+		DF0000000000000000000021 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				DF0000000000000000000012 /* PopoverView.swift */,
+				DF0000000000000000000014 /* CounterArtwork.swift */,
+				DF0000000000000000000013 /* TaskStore.swift */,
+				DF0000000000000000000011 /* DontForgetMe.swift */,
+				DF0000000000000000000015 /* Info.plist */,
+			);
+			path = Source;
+			sourceTree = "<group>";
+		};
+		DF0000000000000000000022 /* Products */ = {
+			isa = PBXGroup;
+			children = (DF0000000000000000000016 /* Don't Forget Me.app */);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DF0000000000000000000030 /* Don't Forget Me */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DF0000000000000000000051 /* Target configurations */;
+			buildPhases = (DF0000000000000000000040 /* Sources */);
+			buildRules = ();
+			dependencies = ();
+			name = "Don't Forget Me";
+			productName = "Don't Forget Me";
+			productReference = DF0000000000000000000016 /* Don't Forget Me.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DF0000000000000000000031 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = DF0000000000000000000050 /* Project configurations */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = DF0000000000000000000020;
+			productRefGroup = DF0000000000000000000022 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (DF0000000000000000000030 /* Don't Forget Me */);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DF0000000000000000000040 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF0000000000000000000001 /* DontForgetMe.swift in Sources */,
+				DF0000000000000000000002 /* PopoverView.swift in Sources */,
+				DF0000000000000000000003 /* TaskStore.swift in Sources */,
+				DF0000000000000000000004 /* CounterArtwork.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		DF0000000000000000000060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DF0000000000000000000061 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DF0000000000000000000062 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_DEBUG_DYLIB = YES;
+				ENABLE_PREVIEWS = YES;
+				EXECUTABLE_NAME = DontForgetMe;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Source/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = local.dontforgetme.app;
+				PRODUCT_NAME = "Don't Forget Me";
+			};
+			name = Debug;
+		};
+		DF0000000000000000000063 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				EXECUTABLE_NAME = DontForgetMe;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Source/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = local.dontforgetme.app;
+				PRODUCT_NAME = "Don't Forget Me";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DF0000000000000000000050 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (DF0000000000000000000060 /* Debug */, DF0000000000000000000061 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DF0000000000000000000051 /* Target configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (DF0000000000000000000062 /* Debug */, DF0000000000000000000063 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DF0000000000000000000031 /* Project object */;
+}

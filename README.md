@@ -10,6 +10,8 @@ The number in the menu bar shows bow many tasks you have left.
 
 That's All.
 
+![Sample shot](docs/sample shot.png)
+
 ## Future work
 
 Make the menu bar counter more dynamic as the task count grows.

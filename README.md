@@ -19,4 +19,7 @@ Make the menu bar counter more dynamic as the task count grows.
 ## Reference
 
 The app is called Don’t Forget It, while the code and filenames still use Don’t Forget Me. This naming difference doesn’t affect how the app works.
+
 Thank you.
+
+Inshallah.

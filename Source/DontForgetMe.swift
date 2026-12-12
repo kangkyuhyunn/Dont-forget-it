@@ -5,6 +5,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private let popover = NSPopover()
     private var statusItem: NSStatusItem?
+    private var model: TaskListModel?
     private var localMonitor: Any?
     private var outsideClickMonitor: Any?
 
@@ -16,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         NSApp.setActivationPolicy(.accessory)
         let store = TaskStore(fileURL: Self.tasksFile)
         let model = TaskListModel(store: store)
+        self.model = model
         let host = NSHostingController(rootView: PopoverView(model: model) { NSApp.terminate(nil) })
         host.sizingOptions = [.preferredContentSize]
         popover.contentViewController = host
@@ -90,6 +92,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             guard let self else { return event }
             if event.type == .keyDown {
                 if event.keyCode == 53 {
+                    if self.model?.editingID != nil {
+                        if let editor = event.window?.firstResponder as? NSTextView, editor.hasMarkedText() {
+                            return event
+                        }
+                        self.model?.cancelEdit()
+                        return nil
+                    }
                     self.popover.close()
                     return nil
                 }
@@ -108,6 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     func popoverDidClose(_ notification: Notification) {
+        model?.cancelEdit()
         statusItem?.button?.highlight(false)
         removeDismissalMonitors()
     }

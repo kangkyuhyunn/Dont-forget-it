@@ -44,6 +44,18 @@ final class TaskStore {
     }
 
     @discardableResult
+    func rename(_ id: UUID, to input: String) -> Bool {
+        let title = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty,
+              let index = tasks.firstIndex(where: { $0.id == id }) else { return false }
+        guard tasks[index].title != title else { return true }
+
+        var updated = tasks
+        updated[index] = Todo(id: id, title: title)
+        return save(updated)
+    }
+
+    @discardableResult
     func complete(_ id: UUID) -> Bool {
         guard let index = tasks.firstIndex(where: { $0.id == id }) else { return false }
         var updated = tasks

@@ -4,6 +4,8 @@ import SwiftUI
 final class TaskListModel: ObservableObject {
     @Published private(set) var tasks: [Todo]
     @Published private(set) var errorMessage: String?
+    @Published private(set) var editingID: UUID?
+    @Published var editedTitle = ""
 
     var onCountChange: ((Int) -> Void)?
     private let store: TaskStore
@@ -25,11 +27,33 @@ final class TaskListModel: ObservableObject {
         refresh(saved: store.complete(task.id))
     }
 
+    func beginEditing(_ task: Todo) {
+        guard editingID == nil else { return }
+        editedTitle = task.title
+        editingID = task.id
+    }
+
+    func saveEdit() {
+        guard let editingID else { return }
+        let saved = store.rename(editingID, to: editedTitle)
+        refresh(saved: saved)
+        if saved { cancelEdit() }
+    }
+
+    @discardableResult
+    func cancelEdit() -> Bool {
+        guard editingID != nil else { return false }
+        editingID = nil
+        editedTitle = ""
+        return true
+    }
+
     private func refresh(saved: Bool) {
         errorMessage = store.errorMessage
-        if saved {
+        if saved && tasks != store.tasks {
+            let countChanged = tasks.count != store.tasks.count
             tasks = store.tasks
-            onCountChange?(tasks.count)
+            if countChanged { onCountChange?(tasks.count) }
         }
     }
 }
@@ -94,12 +118,19 @@ struct PopoverView: View {
             }
 
             HStack(spacing: 8) {
-                if composing {
-                    Button("Cancel", action: cancel)
+                if composing || model.editingID != nil {
+                    Button(action: cancelEntry) {
+                        Text("Cancel")
+                            .font(.system(size: 13, weight: .semibold))
+                            .padding(.vertical, 4)
+                    }
+                    .buttonStyle(.bordered)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                     Spacer()
                 }
-                Button(action: addPressed) {
-                    Label("Add", systemImage: "plus")
+                Button(action: primaryAction) {
+                    Label(model.editingID == nil ? "Add" : "Save",
+                          systemImage: model.editingID == nil ? "plus" : "checkmark")
                         .font(.system(size: 13, weight: .semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
@@ -107,8 +138,8 @@ struct PopoverView: View {
                 .buttonStyle(.borderedProminent)
                 .tint(.blue)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
-                .disabled(composing && draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityIdentifier("add-task")
+                .disabled(primaryActionDisabled)
+                .accessibilityIdentifier(model.editingID == nil ? "add-task" : "save-task-edit")
             }
         }
         .padding(14)
@@ -117,6 +148,7 @@ struct PopoverView: View {
         .onChange(of: model.tasks.isEmpty) { isEmpty in
             if isEmpty { listHeight = 0 }
         }
+        .onExitCommand { model.cancelEdit() }
     }
 
     private var taskList: some View {
@@ -124,7 +156,7 @@ struct PopoverView: View {
             VStack(spacing: 0) {
                 ForEach(Array(model.tasks.enumerated()), id: \.element.id) { index, task in
                     if index > 0 { Divider() }
-                    TaskRow(number: index + 1, task: task) { model.complete(task) }
+                    TaskRow(number: index + 1, task: task, model: model, canStartEditing: !composing)
                 }
             }
             .background {
@@ -139,8 +171,17 @@ struct PopoverView: View {
         }
     }
 
-    private func addPressed() {
-        if composing {
+    private var primaryActionDisabled: Bool {
+        if model.editingID != nil {
+            return model.editedTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
+        return composing && draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func primaryAction() {
+        if model.editingID != nil {
+            model.saveEdit()
+        } else if composing {
             submit()
         } else {
             composing = true
@@ -149,10 +190,11 @@ struct PopoverView: View {
 
     private func submit() {
         guard model.add(draft) else { return }
-        cancel()
+        cancelEntry()
     }
 
-    private func cancel() {
+    private func cancelEntry() {
+        if model.cancelEdit() { return }
         inputFocused = false
         composing = false
         draft = ""
@@ -170,8 +212,12 @@ private struct TaskListHeightKey: PreferenceKey {
 private struct TaskRow: View {
     let number: Int
     let task: Todo
-    let complete: () -> Void
+    @ObservedObject var model: TaskListModel
+    let canStartEditing: Bool
     @State private var hovering = false
+    @FocusState private var editFocused: Bool
+
+    private var isEditing: Bool { model.editingID == task.id }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -180,11 +226,27 @@ private struct TaskRow: View {
                 .fixedSize(horizontal: true, vertical: false)
                 .frame(minWidth: 23, alignment: .trailing)
                 .accessibilityHidden(true)
-            Text(task.title)
-                .font(.system(size: 15, weight: .medium))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Button(action: complete) {
+            Group {
+                if isEditing {
+                    TextField("Edit task", text: $model.editedTitle)
+                        .textFieldStyle(.roundedBorder)
+                        .focused($editFocused)
+                        .onAppear { editFocused = true }
+                        .onSubmit { model.saveEdit() }
+                        .accessibilityIdentifier("task-edit-field")
+                } else {
+                    Text(task.title)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .onTapGesture(count: 2, perform: startEditing)
+                        .accessibilityAction(named: Text("할 일 수정"), startEditing)
+                        .help("더블클릭하여 수정")
+                }
+            }
+            .font(.system(size: 15, weight: .medium))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button(action: { model.complete(task) }) {
                 Text("✔️")
                     .font(.system(size: 15))
                     .frame(width: 23, height: 23)
@@ -193,12 +255,17 @@ private struct TaskRow: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .disabled(isEditing)
             .onHover { hovering = $0 }
             .accessibilityLabel("\(task.title) 완료")
             .help("완료")
         }
         .padding(.vertical, 3)
         .padding(.horizontal, 2)
+    }
+
+    private func startEditing() {
+        if canStartEditing { model.beginEditing(task) }
     }
 }
 
